@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDORA: download your own videos</title>
+<meta name="description" content="Download videos you own or have permission to save, from direct media links.">
+<meta property="og:title" content="VIDORA"><meta property="og:description" content="Download your videos, your way.">
+<style>
+:root{--bg:#090D18;--card:#111827;--text:#F8FAFC;--muted:#94A3B8;--a:#8B5CF6;--b:#06B6D4;--line:#ffffff18}
+[data-theme=light]{--bg:#f5f6fb;--card:#fff;--text:#111827;--muted:#526077;--line:#0000001c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 100% 0,#8B5CF655,transparent 40%),var(--bg);background-attachment:fixed;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{background:var(--card);padding:20px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+nav b{font-size:1.4rem;padding:0 10px 16px}nav a{color:var(--muted);text-decoration:none;padding:10px;border-radius:10px}nav a:hover{background:#8B5CF622;color:var(--text)}
+main{padding:32px;max-width:860px;width:100%}h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15}p{color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}h2{margin:0 0 10px;font-size:1.2rem}
+textarea{width:100%;min-height:110px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+button,.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none}
+button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+video{width:100%;max-height:340px;border-radius:10px;background:#000;margin-top:8px}progress{width:100%;accent-color:var(--b)}
+article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}.err{color:#EF4444}summary{cursor:pointer;padding:6px 0}
+@media(max-width:700px){body{display:block}nav{flex-direction:row;flex-wrap:wrap;padding:8px}nav b{width:100%;padding:4px 8px}main{padding:16px}}
+</style></head><body>
+<nav><b>VIDORA</b><a href="#top">Home</a><a href="#history">Downloads</a><a href="#faq">Help</a><button class="alt" id="theme">Light / dark</button></nav>
+<main id="top"><h1>Download your videos, your way</h1><p>Paste direct video or audio file links that you own or have permission to save.</p>
+<section><h2><label for="urls">Video links</label></h2>
+<textarea id="urls" placeholder="Paste an authorized video URL here, one per line (up to 10)"></textarea>
+<div class="row"><label><input type="checkbox" id="ok"> I own these files or have permission to download them</label></div>
+<div class="row"><button id="go">Analyze video</button><button class="alt" id="paste">Paste</button><button class="alt" id="clear">Clear</button></div>
+<div id="msg" class="err" role="alert"></div><div id="results"></div></section>
+<section id="history"><h2>Downloads</h2><p id="stats"></p><div id="list"></div><button class="alt" id="wipe">Clear history</button></section>
+<section id="faq"><h2>Help</h2>
+<details><summary>Is VIDORA free?</summary><p>Yes, this version has no payments.</p></details>
+<details><summary>Which formats work?</summary><p>Direct video and audio files such as MP4, WebM and MP3. Files are saved in their original quality. Preview depends on your browser.</p></details>
+<details><summary>Why is my link unsupported?</summary><p>It points to a web page, not a media file. YouTube and similar platform pages are not supported.</p></details>
+<details><summary>Can I download private videos?</summary><p>No. Links that need a login will fail.</p></details>
+<details><summary>Are files stored? Is my data private?</summary><p>Files stream through the server and are not saved there. History stays in this browser. The hosting provider may keep request logs.</p></details>
+<details><summary>Why did a download fail?</summary><p>The link may have expired, the file may be too large, or the connection dropped. Analyze it again.</p></details>
+</section></main><script src="/app.js"></script></body></html>
